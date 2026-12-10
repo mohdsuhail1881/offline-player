@@ -1,7 +1,7 @@
 'use strict';
-const CACHE = 'local-reels-shell-v7';
+const CACHE = 'local-reels-shell-v8';
 const CORE = ['./', './index.html', './style.css', './app.js', './manifest.json'];
-const ICONS = ['./icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
+const ICONS = ['./icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
