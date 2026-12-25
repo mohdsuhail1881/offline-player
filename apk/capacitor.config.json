@@ -1,0 +1,14 @@
+{
+  "appId": "com.localreels.app",
+  "appName": "Local Reels",
+  "webDir": "www",
+  "backgroundColor": "#000000",
+  "server": {
+    "androidScheme": "http",
+    "hostname": "localhost"
+  },
+  "android": {
+    "backgroundColor": "#000000",
+    "allowMixedContent": true
+  }
+}

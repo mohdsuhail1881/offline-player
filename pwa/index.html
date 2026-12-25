@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Local Reels</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="scroller" aria-label="Video feed" hidden></main>
+
+<header id="topbar" hidden>
+    <button id="sortBtn" type="button" title="Toggle Sequential / Shuffle (S)">Seq</button>
+    <span class="spacer"></span>
+    <button id="radialToggle" type="button" aria-label="More controls" title="More Controls">＋</button>
+    <button id="cleanBtn" type="button" aria-label="Clean mode" title="Hide / Show UI (C)">👁</button>
+    <button id="drawerBtn" type="button" aria-label="Filter & Search" title="Folders & Search">☰</button>
+  </header>
+
+  <div id="radialBackdrop" hidden></div>
+  <div id="radialMenu" hidden>
+    <button id="radialClose" type="button" aria-label="Close controls">✕</button>
+    <button id="rotateBtn" class="rad-item" style="--i:0" type="button" title="Horizontal / Vertical (R)">⟳</button>
+    <button id="speedBtn" class="rad-item" style="--i:1" type="button" title="Playback Speed">1x</button>
+    <button id="fitBtn" class="rad-item" style="--i:2" type="button" title="Fit / Fill">Fit</button>
+    <button id="autoBtn" class="rad-item" style="--i:3" type="button" title="Loop / Auto">Loop</button>
+    <button id="favBtn" class="rad-item" style="--i:4" type="button" title="Favorite">🤍</button>
+    <button id="muteBtn" class="rad-item" style="--i:5" type="button" aria-label="Toggle sound" title="Mute (M)">🔊</button>
+    <button id="folderBtn" class="rad-item" style="--i:6" type="button" aria-label="Change folder" title="Change Folder">📁</button>
+    <button id="refreshBtn" class="rad-item" style="--i:7" type="button" title="Hard Refresh">🔄</button>
+  </div>
+
+  <button id="zoomBadge" type="button" hidden title="Reset Zoom (0 / Esc)">1.0x ✕</button>
+
+  <aside id="pcNav" hidden aria-label="Reel navigation">
+    <button id="prevBtn" type="button" title="Previous (↑)">▲</button>
+    <button id="zoomInBtn" type="button" title="Zoom In (+)">＋</button>
+    <button id="zoomOutBtn" type="button" title="Zoom Out (-)">－</button>
+    <button id="nextBtn" type="button" title="Next (↓)">▼</button>
+  </aside>
+
+  <aside id="drawer" hidden aria-label="Library filter">
+    <div class="drawer-head">
+      <strong>Library</strong>
+      <button id="drawerClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <input id="searchInput" type="search" placeholder="Search filename…">
+    <div class="drawer-row">
+      <label><input id="favOnlyCheck" type="checkbox"> Favorites only (<span id="favCount">0</span>)</label>
+    </div>
+    <select id="folderFilter" aria-label="Filter by subfolder">
+      <option value="">All folders</option>
+    </select>
+    <div id="filterInfo" class="drawer-meta"></div>
+    <ul id="fileList"></ul>
+  </aside>
+
+  <section id="start">
+    <h1>Local Reels</h1>
+    <p id="status">Select or drag &amp; drop a folder containing videos (.mp4, .webm, .m4v, .mov).</p>
+    <button id="verifyBtn" type="button" hidden>Re-verify Permission</button>
+    <button id="pickBtn" type="button">Select Folder</button>
+<p class="hint">Mobile: Pinch to zoom (20x) • Hold for 2x • Double-tap edges ±5s<br>PC: ↑/↓ Navigate • Space Pause • Ctrl+Wheel Zoom • [ Max Slow • Drag to pan</p>  </section>
+
+  <input id="fallbackInput" type="file" webkitdirectory multiple hidden>
+  <script src="app.js"></script>
+</body>
+</html>

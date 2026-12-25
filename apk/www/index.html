@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Local Reels</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="scroller" aria-label="Video feed" hidden></main>
+
+  <header id="topbar" hidden>
+    <button id="sortBtn" type="button" title="Toggle Sequential / Shuffle (S)">Seq</button>
+    <span class="spacer"></span>
+    <button id="cleanBtn" type="button" aria-label="Clean mode" title="Hide / Show UI (C)">
+      <svg class="eye-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+        <circle cx="12" cy="12" r="2.8"/>
+      </svg>
+    </button>
+    <button id="drawerBtn" type="button" aria-label="Filter & Search" title="Folders & Search">☰</button>
+  </header>
+
+  <div id="fabBackdrop" hidden></div>
+  <div id="fabWrap" hidden>
+    <div id="fabList" role="menu" aria-label="Controls" hidden>
+      <button id="rotateBtn" class="lov-item" role="menuitem" type="button" title="Horizontal / Vertical (R)">
+        <span class="lov-icon">⟳</span>
+        <span class="lov-label">Rotate</span>
+        <span id="rotateVal" class="lov-val">Off</span>
+      </button>
+      <button id="speedBtn" class="lov-item" role="menuitem" type="button" title="Playback Speed">
+        <span class="lov-icon">⏩</span>
+        <span class="lov-label">Speed</span>
+        <span id="speedVal" class="lov-val">1x</span>
+      </button>
+      <button id="fitBtn" class="lov-item" role="menuitem" type="button" title="Fit / Fill">
+        <span class="lov-icon">⛶</span>
+        <span class="lov-label">Display</span>
+        <span id="fitVal" class="lov-val">Fit</span>
+      </button>
+      <button id="autoBtn" class="lov-item" role="menuitem" type="button" title="Loop / Auto">
+        <span class="lov-icon">🔁</span>
+        <span class="lov-label">Playback</span>
+        <span id="autoVal" class="lov-val">Loop</span>
+      </button>
+      <button id="favBtn" class="lov-item" role="menuitem" type="button" title="Favorite">
+        <span id="favIcon" class="lov-icon">🤍</span>
+        <span class="lov-label">Favorite</span>
+        <span id="favVal" class="lov-val">Off</span>
+      </button>
+      <button id="muteBtn" class="lov-item" role="menuitem" aria-label="Toggle sound" type="button" title="Mute (M)">
+        <span id="muteIcon" class="lov-icon">🔊</span>
+        <span class="lov-label">Sound</span>
+        <span id="muteVal" class="lov-val">On</span>
+      </button>
+      <button id="folderBtn" class="lov-item" role="menuitem" aria-label="Change folder" type="button" title="Change Folder">
+        <span class="lov-icon">📁</span>
+        <span class="lov-label">Change Folder</span>
+      </button>
+      <button id="refreshBtn" class="lov-item" role="menuitem" type="button" title="Rescan Folder">
+        <span class="lov-icon">🔄</span>
+        <span class="lov-label">Rescan Folder</span>
+      </button>
+    </div>
+    <button id="fabToggle" type="button" aria-label="More controls" aria-expanded="false" aria-controls="fabList" title="More Controls">＋</button>
+  </div>
+
+  <button id="zoomBadge" type="button" hidden title="Reset Zoom (0 / Esc)">1.0x ✕</button>
+
+  <aside id="pcNav" hidden aria-label="Reel navigation">
+    <button id="prevBtn" type="button" title="Previous (↑)">▲</button>
+    <button id="zoomInBtn" type="button" title="Zoom In (+)">＋</button>
+    <button id="zoomOutBtn" type="button" title="Zoom Out (-)">－</button>
+    <button id="nextBtn" type="button" title="Next (↓)">▼</button>
+  </aside>
+
+  <aside id="drawer" hidden aria-label="Library filter">
+    <div class="drawer-head">
+      <strong>Library</strong>
+      <button id="drawerClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <input id="searchInput" type="search" placeholder="Search filename…">
+    <div class="drawer-row">
+      <label><input id="favOnlyCheck" type="checkbox"> Favorites only (<span id="favCount">0</span>)</label>
+    </div>
+    <select id="folderFilter" aria-label="Filter by subfolder">
+      <option value="">All folders</option>
+    </select>
+    <div id="filterInfo" class="drawer-meta"></div>
+    <ul id="fileList"></ul>
+  </aside>
+
+  <section id="start">
+    <h1>Local Reels</h1>
+    <p id="status">Select a folder containing videos (.mp4, .webm, .m4v, .mov). Subfolders are scanned automatically.</p>
+    <button id="verifyBtn" type="button" hidden>Grant Folder Access</button>
+    <button id="pickBtn" type="button">Select Folder</button>
+    <p class="hint">Tap to pause • Double-tap to mute • Pinch to zoom (18x) • Hold for 2x<br>Keyboard/PC: ↑/↓ Navigate • Space Pause • Ctrl+Wheel Zoom • [ Max Slow • Drag to pan</p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

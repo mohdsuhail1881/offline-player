@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+apk/node_modules/
+
+# Android / Gradle build outputs & local machine config
+apk/android/.gradle/
+apk/android/build/
+apk/android/app/build/
+apk/android/capacitor-cordova-android-plugins/build/
+apk/android/local.properties
+apk/android/.cxx/
+apk/android/.idea/
+*.iml
+
+# Keystores & signing secrets
+*.jks
+*.keystore
+keystore.properties
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
