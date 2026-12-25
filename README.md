@@ -12,7 +12,7 @@ Play thousands of clips directly from your folders — including nested subfolde
 [![100% Offline](https://img.shields.io/badge/100%25-Offline-success)](#-privacy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[**📥 Download APK**](release/LocalReels-v1.0-debug.apk) · [**🌐 Try the PWA**](https://mohdsuhail1881.github.io/offline-player/pwa/) · [**🐛 Report a Bug**](https://github.com/mohdsuhail1881/offline-player/issues)
+[**📥 Download APK**](https://github.com/mohdsuhail1881/offline-player/releases/download/v1.0/LocalReels-v1.0-debug.apk) · [**🌐 Try the PWA**](https://mohdsuhail1881.github.io/offline-player/pwa/) · [**🐛 Report a Bug**](https://github.com/mohdsuhail1881/offline-player/issues)
 
 </div>
 
@@ -93,7 +93,7 @@ Play thousands of clips directly from your folders — including nested subfolde
 
 ### Android APK (recommended)
 
-1. Download **[`release/LocalReels-v1.0-debug.apk`](release/LocalReels-v1.0-debug.apk)** (~10.5 MB) to your phone (**Android 13 or higher**).
+1. Download **[LocalReels-v1.0-debug.apk](https://github.com/mohdsuhail1881/offline-player/releases/download/v1.0/LocalReels-v1.0-debug.apk)** (~10.5 MB) from the [v1.0 release](https://github.com/mohdsuhail1881/offline-player/releases/tag/v1.0) to your phone (**Android 13 or higher**).
 2. Open the APK file and allow **Install unknown apps** if Android prompts you.
 3. Launch **Local Reels**, tap **Select Folder**, pick your main videos folder, and tap **Use this folder → Allow**.
 
